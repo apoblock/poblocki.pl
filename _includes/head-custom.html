@@ -13,6 +13,10 @@
 <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
 {% endif %}
 
+{% unless page.comments == false or page.layout == 'none' %}
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+{% endunless %}
+
 <style>
   #header_wrap .inner,
   #main_content_wrap .inner,
@@ -137,6 +141,59 @@
     margin-top: .5em;
     font-size: .92em;
     line-height: 1.45;
+  }
+  /* Clear floating coat-of-arms before the comment section */
+  #main_content::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  .site-comments {
+    clear: both;
+    margin: 2.4em 0 0.5em;
+    padding-top: 1.2em;
+    border-top: 1px solid #d0d0d0;
+  }
+  .site-comments h2 {
+    margin: 0 0 0.35em;
+    padding: 0;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+    background: none;
+  }
+  .site-comments-note {
+    margin: 0 0 1em;
+    color: #666;
+    font-size: 0.92em;
+    line-height: 1.45;
+  }
+  #waline {
+    /* Match slate theme: text #373737, links #0F79D0, content bg #f2f2f2 */
+    --waline-font-size: 16px;
+    --waline-theme-color: #0F79D0;
+    --waline-active-color: #0a5fa8;
+    --waline-color: #373737;
+    --waline-bg-color: #fff;
+    --waline-bg-color-light: #f8f8f8;
+    --waline-bg-color-hover: #ebebeb;
+    --waline-border-color: #d0d0d0;
+    --waline-disable-bg-color: #ebebeb;
+    --waline-disable-color: #666;
+    --waline-info-bg-color: #ebebeb;
+    --waline-info-color: #666;
+    --waline-bq-color: #ddd;
+    font-family: 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
+  }
+  #waline .wl-panel {
+    background: #fff;
+  }
+  @media screen and (max-width: 720px) {
+    .site-comments h2 {
+      font-size: 21px;
+    }
+    #waline {
+      --waline-font-size: 14px;
+    }
   }
 </style>
 

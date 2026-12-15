@@ -36,6 +36,9 @@
     <div id="main_content_wrap" class="outer">
       <section id="main_content" class="inner">
         {{ content }}
+        {% unless page.comments == false %}
+          {% include waline.html %}
+        {% endunless %}
       </section>
     </div>
 

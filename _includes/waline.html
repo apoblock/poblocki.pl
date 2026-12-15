@@ -1,0 +1,107 @@
+{% comment %}
+  Shared comment thread for PL/EN of the same page: key by front-matter `ref`
+  (e.g. /family-history/), not the language URL. Opt out with `comments: false`.
+{% endcomment %}
+{% if page.ref and page.ref != '' %}
+  {% assign waline_path = '/' | append: page.ref | append: '/' %}
+{% else %}
+  {% assign waline_path = page.url %}
+  {% if waline_path contains '/en/' %}
+    {% assign waline_path = waline_path | replace_first: '/en/', '/' %}
+  {% elsif waline_path contains '/pl/' %}
+    {% assign waline_path = waline_path | replace_first: '/pl/', '/' %}
+  {% elsif waline_path == '/en' or waline_path == '/pl' %}
+    {% assign waline_path = '/' %}
+  {% endif %}
+  {% assign last = waline_path | slice: -1, 1 %}
+  {% if waline_path != '/' and last != '/' %}
+    {% assign waline_path = waline_path | append: '/' %}
+  {% endif %}
+{% endif %}
+{% assign waline_lang = page.lang | default: 'pl' %}
+{% assign strings = site.data.i18n[waline_lang] %}
+
+<section id="site_comments" class="site-comments" aria-labelledby="site_comments_heading">
+  <h2 id="site_comments_heading">{{ strings.comments_heading }}</h2>
+  <p class="site-comments-note">{{ strings.comments_note }}</p>
+  <div id="waline"></div>
+</section>
+
+<script type="module">
+  import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+  const options = {
+    el: '#waline',
+    serverURL: 'https://comments.poblocki.family',
+    path: {{ waline_path | jsonify }},
+    meta: ['nick', 'mail'],
+    requiredMeta: ['nick'],
+    login: 'enable',
+    reaction: false,
+    dark: false,
+  };
+
+  {% if waline_lang == 'pl' %}
+  options.locale = {
+    nick: 'Imię',
+    nickError: 'Imię musi mieć co najmniej 3 znaki.',
+    mail: 'E-mail',
+    mailError: 'Podaj poprawny adres e-mail.',
+    link: 'Strona',
+    optional: 'opcjonalne',
+    placeholder: 'Napisz komentarz…',
+    sofa: 'Brak komentarzy.',
+    submit: 'Wyślij',
+    like: 'Lubię to',
+    cancelLike: 'Cofnij polubienie',
+    reply: 'Odpowiedz',
+    cancelReply: 'Anuluj odpowiedź',
+    comment: 'Komentarze',
+    refresh: 'Odśwież',
+    more: 'Załaduj więcej…',
+    preview: 'Podgląd',
+    emoji: 'Emoji',
+    uploadImage: 'Dodaj obraz',
+    seconds: 'sekund temu',
+    minutes: 'minut temu',
+    hours: 'godzin temu',
+    days: 'dni temu',
+    now: 'przed chwilą',
+    uploading: 'Wysyłanie…',
+    login: 'Zaloguj się',
+    logout: 'Wyloguj',
+    admin: 'Admin',
+    sticky: 'Przypięty',
+    word: 'Słowa',
+    wordHint: 'Komentarz powinien mieć od $0 do $1 słów.\nObecna liczba: $2',
+    anonymous: 'Anonim',
+    level0: 'Krasnoludy',
+    level1: 'Hobbici',
+    level2: 'Enty',
+    level3: 'Czarnoksiężnicy',
+    level4: 'Elfy',
+    level5: 'Maiarowie',
+    gif: 'GIF',
+    gifSearchPlaceholder: 'Szukaj GIF',
+    profile: 'Profil',
+    approved: 'Zatwierdzony',
+    waiting: 'Oczekujący',
+    spam: 'Spam',
+    unsticky: 'Odepnij',
+    oldest: 'Najstarsze',
+    latest: 'Najnowsze',
+    hottest: 'Najpopularniejsze',
+    reactionTitle: 'Co o tym sądzisz?',
+    commentUnderReview: 'Twój komentarz jest w trakcie moderacji i widzisz go tylko Ty. Będzie widoczny publicznie po zatwierdzeniu.',
+    subPostComment: 'Subskrybuj komentarze do tej strony',
+    subSiteComment: 'Subskrybuj komentarze z całej witryny',
+    subscribeToReplies: 'Subskrybuj odpowiedzi na Twoje komentarze',
+    deleteConfirm: 'Na pewno usunąć ten komentarz?',
+    sessionExpired: 'Sesja wygasła. Zaloguj się ponownie przed wysłaniem.',
+  };
+  {% else %}
+  options.lang = 'en';
+  {% endif %}
+
+  init(options);
+</script>
