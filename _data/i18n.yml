@@ -5,6 +5,8 @@ pl:
   switch: PL
   switch_name: Polski
   github: Zobacz na GitHubie
+  comments_heading: Komentarze
+  comments_note: Komentarze pojawiają się po zatwierdzeniu.
   nav:
     - ref: family-history
       label: Historia rodu
@@ -19,6 +21,8 @@ en:
   switch: EN
   switch_name: English
   github: View on GitHub
+  comments_heading: Comments
+  comments_note: Comments appear after approval.
   nav:
     - ref: family-history
       label: Family history
